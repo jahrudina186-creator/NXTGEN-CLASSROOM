@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#10172a">
+    <title>Power School | Quiz Arena Pro</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+    <main class="app">
+        <header class="top">
+            <div class="brand">
+                <div class="logo">✦</div>
+                <div><b>Power School </b><small>QUIZ ARENA PRO</small></div>
+            </div>
+            <div id="savedState" class="saved">● Autosave ready</div>
+        </header>
+        <section id="setup" class="screen">
+            <div class="welcome hero">
+                <div class="hero-copy">
+                    <span class="eyebrow hero-kicker"><span class="live"></span> THE ULTIMATE CLASSROOM CHALLENGE</span>
+                    <h1>Think fast.<br><span class="gradient-text">Play smart.</span><br>Win big.</h1>
+                    <p>Bring your classroom to life with a next-level quiz competition. Choose your teams, challenge your knowledge, and make every answer count.</p>
+                    <div class="hero-chips"><span>✦ Interactive rounds</span><span>◉ Team turns</span><span>🏆 Epic results</span></div>
+                    <a href="#competitionSetup" class="hero-cta">Set up your challenge <span>↗</span></a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="float-star star-one">✦</div>
+                    <div class="float-star star-two">✧</div>
+                    <div class="hero-orb">🏆</div>
+                    <div class="float-card float-card-top"><span>⚡</span><b>QUICK THINKING</b><small>Every second counts</small></div>
+                    <div class="float-card float-card-bottom"><span>🎯</span><b>YOUR TURN!</b><small>Make it count</small></div>
+                </div>
+            </div>
+            <div class="section-heading" id="competitionSetup">
+                <div><span class="eyebrow">READY, SET, QUIZ</span>
+                    <h2>Build your competition</h2>
+                    <p>Configure your match in a few easy steps.</p>
+                </div><span class="section-counter">01 / SETUP</span>
+            </div>
+            <div class="setup-grid">
+                <div class="panel">
+                    <h2><span class="heading-number">01</span> Choose your arena</h2>
+                    <div class="mode-options"><button class="mode active" data-mode="house"><span class="mode-icon">♛</span><span><b>House-wise</b><small>Four houses
+                                    compete</small></span><span class="check">✓</span></button><button class="mode" data-mode="class"><span class="mode-icon">▦</span><span><b>Class-wise</b><small>Choose
+                                    classes and sections</small></span><span class="check">✓</span></button></div>
+                    <div id="classPicker" class="field hidden"><label>Classes competing (1–8, comma
+                            separated)</label><input id="classListInput" class="text-field" value="6,7"><label>Sections
+                            (comma separated)</label><input id="sectionListInput" class="text-field" value="A,B"></div>
+                    <div class="field"><label>Time per question</label><select id="timerSelect">
+                            <option>10</option>
+                            <option>15</option>
+                            <option>20</option>
+                            <option>25</option>
+                            <option selected>30</option>
+                        </select></div>
+                    <div class="field"><label>Points for each correct answer</label><select id="pointsSelect">
+                            <option>5</option>
+                            <option selected>10</option>
+                            <option>15</option>
+                            <option>20</option>
+                        </select></div>
+                    <div class="note"><b>Scoring rule</b>
+                        <p>Correct answer adds points. Wrong answer earns zero. Final results are protected by teacher
+                            password.</p>
+                    </div><button class="btn primary full" id="startBtn">🚀 Launch Quiz Arena ↗</button>
+                    <p class="hint" id="questionBankHint">Loading question bank…</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2><span class="heading-number">02</span> Meet the challengers</h2>
+                            <p id="teamsSubtitle">All four houses participate every time.</p>
+                        </div><span class="tag">LIVE TEAMS</span>
+                    </div>
+                    <div id="teamPreview" class="team-preview"></div>
+                    <div class="note"><b>Editable question bank</b>
+                        <p>Edit the clearly formatted bank array near the bottom of script.js to add or change
+                            questions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom-row"><span>✓ Autosave on this browser</span><button class="link-btn" id="resumeBtn">Resume saved competition →</button><button class="link-btn" id="resetBtn">Reset saved
+                    competition</button></div>
+        </section>
+        <section id="quiz" class="screen hidden">
+            <div id="answerImpact" class="answer-impact" aria-live="assertive" aria-atomic="true"></div>
+            <div class="arena-banner"><span>✦ THE ARENA IS LIVE</span><strong>Knowledge is your superpower.</strong><span>⚡ THINK • CHOOSE • WIN</span></div>
+            <header class="quiz-head"><button class="btn quiet" id="backBtn">← Setup</button>
+                <div class="round-label"><span class="live"></span><span id="quizModeLabel">HOUSE-WISE</span><span class="tag" id="turnBadge">TEAM TURN 1</span></div><button class="btn quiet" id="fullscreenBtn">⛶ Full screen</button>
+            </header>
+            <div class="quiz-strip"><span id="qCount">QUESTION 1 / 40</span><span id="qSubject">GENERAL
+                    KNOWLEDGE</span><span id="qClass">SECTION A</span><span id="currentTurnLabel">TURN: RAMAN
+                    HOUSE</span></div>
+            <div class="progress">
+                <div id="progress"></div>
+            </div>
+            <div class="quiz-layout">
+                <section class="quiz-main">
+                    <div class="question-head">
+                        <div><span class="eyebrow" id="questionType">SECTION A · QUESTION 01</span><span id="rapidBadge" class="tag rapid-tag hidden">⚡ RAPID FIRE</span></div>
+                        <div class="timer"><span>TIME LEFT</span><b id="timer">30<small>s</small></b></div>
+                    </div>
+                    <article class="question-card">
+                        <div class="question-label-row"><span class="tag section-tag" id="sectionBadge">GROUP
+                                A</span><span class="tag turn-tag" id="teamTurnBadge">RAMAN HOUSE'S TURN</span></div>
+                        <h1 id="questionText">Question appears here</h1>
+                        <div id="answers" class="answers"></div>
+                        <div id="answerFeedback" class="feedback hidden"></div>
+                    </article>
+                    <div class="quiz-controls"><button class="btn quiet" id="prevBtn">← Previous</button><button class="btn quiet" id="skipBtn">Skip turn ↻</button><button class="btn quiet" id="revealBtn">✓ Show answer</button><button class="btn secondary" id="pauseTimerBtn">Ⅱ
+                            Pause</button><button class="btn quiet" id="resetTimerBtn">↻ Reset</button><button class="btn primary" id="startTimerBtn">▶ Start</button><button class="btn primary hidden" id="nextBtn">Next turn →</button><button class="btn danger" id="submitResultsBtn">🔒 Submit
+                            results</button></div>
+                    <p class="hint">Correct answers earn points. Wrong answers earn zero. Watch the fun feedback after every answer!
+                    </p>
+                </section>
+                <aside class="side-panels">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>Who's answering?</h2>
+                                <p>Turn order rotates automatically.</p>
+                            </div>
+                        </div>
+                        <div id="activeTeams" class="active-teams"></div>
+                        <div class="team-score"><small>ACTIVE TEAM</small><b id="activeScore">Team 1</b>
+                            <p id="activeRecord">Stay ready for your turn.</p>
+                        </div>
+                        <div class="turn-progress"><span>TURN PROGRESS</span><b id="turnProgressText">1 / 4</b>
+                            <div class="turn-track">
+                                <div id="turnProgressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+        <section id="results" class="screen hidden">
+            <div class="results-head"><span class="eyebrow">COMPETITION SUMMARY</span>
+                <h1>Final leaderboard</h1>
+                <p>MCQ scores only.</p>
+            </div>
+            <div id="winnerCard" class="winner-card"></div>
+            <div id="finalScores" class="final-scores"></div>
+            <div class="results-actions"><button class="btn quiet" id="returnSetup">Back to setup</button><button class="btn primary" id="newRound">Start new round</button></div>
+        </section>
+    </main>
+    <div id="passwordModal" class="modal-wrap hidden">
+        <div class="modal">
+            <div class="modal-symbol">🔒</div>
+            <h2>Teacher confirmation</h2>
+            <p>Enter teacher password to reveal final results.</p><label>Teacher password<input type="password" id="passwordInput" placeholder="Enter password" autocomplete="current-password"></label>
+            <p id="passwordError" class="error"></p>
+            <div class="modal-actions"><button class="btn quiet" id="cancelPassword">Cancel</button><button class="btn primary" id="confirmPassword">Confirm</button></div>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>
